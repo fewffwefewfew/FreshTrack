@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FreshTrack</title>
+<style>
+:root {
+  --green:#20a66b;
+  --dark:#17354b;
+  --bg:#f7faf9;
+  --muted:#71838d;
+  --line:#e6eeeb;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--dark);
+  font-family:Arial,sans-serif;
+}
+button,input,select { font:inherit; }
+button { cursor:pointer; }
+header {
+  height:72px;
+  background:white;
+  border-bottom:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 6%;
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+.logo { font-size:21px;font-weight:bold;color:var(--green); }
+.logo span { color:var(--dark); }
+.avatar {
+  width:37px;height:37px;border-radius:50%;
+  background:#e5f4ed;color:var(--green);
+  display:grid;place-items:center;font-weight:bold;
+}
+main { max-width:1100px;margin:32px auto;padding:0 24px 100px; }
+.page { display:none; }
+.page.active { display:block; }
+h1 { font-size:29px;margin:0 0 7px; }
+h2 { font-size:20px;margin:0 0 8px; }
+h3 { font-size:16px;margin:0 0 8px; }
+p { line-height:1.5; }
+.muted { color:var(--muted); }
+.small { font-size:12px; }
+.card {
+  background:white;border:1px solid var(--line);
+  border-radius:16px;padding:19px;margin-bottom:16px;
+}
+.row { display:flex;justify-content:space-between;align-items:center;gap:12px; }
+.hero {
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:20px;align-items:center;
+}
+.hero-image {
+  height:260px;border-radius:14px;
+  background:#e8f5ef;overflow:hidden;
+}
+.hero-image img { width:100%;height:100%;object-fit:cover; }
+.tag {
+  display:inline-block;background:#e4f6ed;color:#168654;
+  padding:7px 12px;border-radius:20px;
+  font-size:12px;font-weight:bold;margin-bottom:13px;
+}
+button.primary {
+  background:var(--green);color:white;border:0;
+  border-radius:11px;padding:13px 20px;font-weight:bold;
+}
+button.secondary {
+  background:#edf6f1;color:#188452;border:0;
+  border-radius:10px;padding:10px 14px;font-weight:bold;
+}
+button.outline {
+  background:white;border:1px solid var(--line);
+  color:var(--dark);border-radius:10px;padding:10px 14px;
+}
+.grid3 { display:grid;grid-template-columns:repeat(3,1fr);gap:12px; }
+.grid2 { display:grid;grid-template-columns:repeat(2,1fr);gap:14px; }
+.metric { font-size:24px;font-weight:bold;margin:10px 0; }
+.metric-label { font-size:13px;color:var(--muted); }
+.metric-icon { font-size:24px;color:var(--green); }
+.food-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:12px; }
+.food-card {
+  background:#f3f8f7;border:2px solid transparent;
+  border-radius:13px;padding:12px;text-align:center;
+  cursor:pointer;user-select:none;transition:.15s;
+}
+.food-card.selected,.food-card:hover {
+  border-color:var(--green);background:#eff9f3;
+}
+.food-emoji {
+  display:grid;place-items:center;
+  width:100%;height:85px;font-size:48px;
+}
+.food-card strong { font-size:13px;display:block;margin:5px 0; }
+.food-card small { font-size:11px;color:var(--muted); }
+.category-grid {
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:10px;margin:18px 0;
+}
+.category {
+  background:white;border:1px solid var(--line);
+  border-radius:12px;padding:13px 8px;text-align:center;
+  color:var(--dark);
+}
+.category.active { border:2px solid var(--green);background:#eff9f3; }
+.category-icon { font-size:22px;display:block;margin-bottom:6px; }
+.category span:last-child { font-size:12px;font-weight:bold; }
+.search {
+  width:100%;padding:14px 16px;border:0;
+  border-radius:12px;background:#eff4f4;margin:15px 0;
+}
+.status {
+  display:inline-block;border-radius:20px;
+  padding:7px 12px;font-size:12px;font-weight:bold;
+}
+.fresh { background:#dff5e8;color:#16834f; }
+.soon { background:#fff1d9;color:#9b6b10; }
+.low { background:#fbe7e7;color:#b13c3c; }
+.empty { background:#eef1f1;color:#71838d; }
+.container-card {
+  border:1px solid var(--line);border-radius:14px;
+  background:white;padding:13px;cursor:pointer;
+}
+.container-card.selected { border:2px solid var(--green); }
+.container-food-emoji {
+  width:75px;height:75px;display:grid;
+  place-items:center;font-size:43px;
+}
+.circle-wrap {
+  width:225px;height:225px;position:relative;
+  margin:15px auto 22px;
+}
+.circle-wrap svg { width:100%;height:100%;transform:rotate(-90deg); }
+.circle-text {
+  position:absolute;inset:0;display:flex;
+  flex-direction:column;justify-content:center;
+  align-items:center;text-align:center;
+}
+.circle-text strong { font-size:30px; }
+.circle-text span { font-size:12px;color:var(--muted);margin-top:5px; }
+.info {
+  background:#edf8f6;padding:15px;border-radius:12px;
+  font-size:13px;line-height:1.6;
+}
+.timeline {
+  display:flex;justify-content:space-between;
+  position:relative;margin:26px 0 10px;
+}
+.timeline div { position:relative;padding-top:20px;font-size:12px;color:var(--muted); }
+.timeline div:before {
+  content:"";position:absolute;top:0;left:0;
+  width:13px;height:13px;background:var(--green);border-radius:50%;
+}
+.chart-card {
+  background:white;border:1px solid var(--line);
+  border-radius:15px;padding:17px;margin-bottom:15px;
+}
+canvas { width:100%;height:180px;display:block; }
+.legend { font-size:12px;color:var(--muted); }
+.bottom-nav {
+  position:fixed;bottom:0;left:0;right:0;height:72px;
+  background:white;border-top:1px solid var(--line);
+  display:flex;justify-content:center;z-index:20;
+}
+.nav-inner {
+  width:min(600px,100%);display:flex;justify-content:space-around;
+}
+.nav-btn {
+  border:0;background:white;color:#6b7e88;
+  min-width:65px;font-size:11px;padding:8px 12px;
+}
+.nav-btn b { display:block;font-size:20px;margin-bottom:4px; }
+.nav-btn.active { color:var(--green); }
+.section-title { margin:24px 0 12px; }
+input,select {
+  border:1px solid var(--line);border-radius:10px;
+  padding:12px;background:white;
+}
+@media(max-width:650px) {
+  header { padding:0 16px; }
+  main { padding:0 14px 95px;margin:22px auto; }
+  .hero { grid-template-columns:1fr; }
+  .hero-image { height:190px; }
+  .grid3 { gap:7px; }
+  .grid2 { grid-template-columns:1fr; }
+  .category-grid { grid-template-columns:repeat(3,1fr); }
+  .food-grid { gap:7px; }
+  .card { padding:14px; }
+  h1 { font-size:25px; }
+  .metric { font-size:20px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">◉ <span>FreshTrack</span></div>
+  <div class="avatar">U</div>
+</header>
+
+<main>
+
+<section class="page active" id="home">
+  <div class="row">
+    <div>
+      <h1>Good morning,</h1>
+      <p class="muted">Your food is looking good!</p>
+    </div>
+    <button class="secondary" onclick="showPage('settings')">Settings</button>
+  </div>
+
+  <div class="card">
+    <div class="hero">
+      <div>
+        <span class="tag">YOUR SMART CONTAINER</span>
+        <h2 id="homeFood">Select your food</h2>
+        <p class="muted small" id="homeStored">No food selected yet</p>
+        <span id="homeStatus" class="status empty">Empty</span>
+        <p><button class="primary" onclick="showPage('food')">Select food</button></p>
+      </div>
+      <div class="hero-image">
+        <img src="homepage.webp" alt="FreshTrack smart food containers">
+      </div>
+    </div>
+
+    <div class="grid3">
+      <div class="card">
+        <div class="metric-icon">♨</div>
+        <div class="metric" id="homeTemp">--</div>
+        <div class="metric-label">Temperature</div>
+      </div>
+      <div class="card">
+        <div class="metric-icon">◉</div>
+        <div class="metric" id="homeHumidity">--</div>
+        <div class="metric-label">Humidity</div>
+      </div>
+      <div class="card">
+        <div class="metric-icon">≋</div>
+        <div class="metric" id="homeGas">--</div>
+        <div class="metric-label">Gas (VOC)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row section-title">
+    <h2>Recent Containers</h2>
+    <button class="secondary" onclick="showPage('settings')">Manage</button>
+  </div>
+  <div class="grid2" id="homeContainerList"></div>
+</section>
+
+<section class="page" id="food">
+  <div class="row">
+    <button class="outline" onclick="showPage('home')">← Back</button>
+    <span class="tag">FOOD SELECTION</span>
+  </div>
+  <h1>Select Food Type</h1>
+  <p class="muted">Choose the food stored in your container.</p>
+
+  <div class="card">
+    <label><b>Choose container</b></label>
+    <select id="foodContainer"></select>
+    <input class="search" id="foodSearch" placeholder="⌕ Search for a food type...">
+    <h3>Food Categories</h3>
+    <div class="category-grid" id="categories"></div>
+    <div class="row">
+      <h3 id="foodHeading">Popular foods</h3>
+      <span class="muted small" id="foodCount"></span>
+    </div>
+    <div class="food-grid" id="foodGrid"></div>
+    <div class="row" style="margin-top:20px">
+      <span class="muted small" id="foodSelected">No food selected</span>
+      <button class="primary" id="saveFoodButton">Save Food</button>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="freshness">
+  <div class="row">
+    <button class="outline" onclick="showPage('home')">← Back</button>
+    <span class="tag">FRESHNESS MONITOR</span>
+  </div>
+  <h1>Freshness Monitor</h1>
+  <p class="muted">Estimated condition of your stored food.</p>
+  <div class="card">
+    <p class="muted small" id="freshContainer"></p>
+    <h2 id="freshFood">No food selected</h2>
+    <p class="muted small" id="freshDate"></p>
+    <span id="freshStatus" class="status empty">Empty</span>
+    <div class="circle-wrap">
+      <svg viewBox="0 0 220 220">
+        <circle cx="110" cy="110" r="92" stroke="#e5f0eb" stroke-width="13" fill="none"/>
+        <circle id="freshCircle" cx="110" cy="110" r="92" stroke="#20a66b" stroke-width="13" fill="none" stroke-linecap="round" stroke-dasharray="578"/>
+      </svg>
+      <div class="circle-text">
+        <strong id="freshDays">--</strong>
+        <span>estimated time remaining</span>
+        <span id="freshPercent">--%</span>
+      </div>
+    </div>
+    <div style="text-align:center">
+      <span id="freshCondition" class="status empty">Empty</span>
+    </div>
+    <div class="info" style="margin-top:20px">
+      <b>Based on current sensor data</b>
+      <p id="freshExplanation"></p>
+    </div>
+    <div class="timeline">
+      <div>Stored<br><b id="storedLabel">Not stored</b></div>
+      <div>Today<br><b>Now</b></div>
+      <div>Est. check<br><b id="checkLabel">--</b></div>
+    </div>
+    <p class="small muted">Freshness is a simulated estimate, not confirmation that food is safe to eat.</p>
+  </div>
+</section>
+
+<section class="page" id="sensors">
+  <div class="row">
+    <button class="outline" onclick="showPage('home')">← Back</button>
+    <span class="tag">SENSOR DATA</span>
+  </div>
+  <h1>Sensor Overview</h1>
+  <p class="muted">Monitor your container's simulated sensor readings.</p>
+  <div class="card">
+    <label><b>Selected container</b></label>
+    <select id="sensorContainer"></select>
+    <h2 id="sensorFood" style="margin-top:15px">No food selected</h2>
+    <div class="grid3">
+      <div><p class="metric-label">Temperature</p><div class="metric" id="sensorTemp">--</div></div>
+      <div><p class="metric-label">Humidity</p><div class="metric" id="sensorHumidity">--</div></div>
+      <div><p class="metric-label">Gas / VOC</p><div class="metric" id="sensorGas">--</div></div>
+    </div>
+    <button class="primary" id="generateReadingButton">Generate new reading</button>
+    <span class="muted small" id="lastUpdate"></span>
+  </div>
+  <h2 class="section-title">Sensor Graphs</h2>
+  <div class="chart-card">
+    <h3>Temperature</h3><span id="chartTempValue"></span>
+    <canvas id="tempChart"></canvas>
+    <div class="legend">● Temperature (°C)</div>
+  </div>
+  <div class="chart-card">
+    <h3>Humidity</h3><span id="chartHumidityValue"></span>
+    <canvas id="humidityChart"></canvas>
+    <div class="legend">● Humidity (%)</div>
+  </div>
+  <div class="chart-card">
+    <h3>Gas / VOC</h3><span id="chartGasValue"></span>
+    <canvas id="gasChart"></canvas>
+    <div class="legend">● Gas / VOC units</div>
+  </div>
+  <div class="info">All readings are simulated demonstration data, not measurements from physical hardware.</div>
+</section>
+
+<section class="page" id="settings">
+  <div class="row">
+    <button class="outline" onclick="showPage('home')">← Back</button>
+    <span class="tag">MANAGEMENT</span>
+  </div>
+  <h1>My Containers</h1>
+  <p class="muted">Add, select or remove your containers.</p>
+  <button class="primary" id="addContainerButton">+ Add new container</button>
+  <div id="settingsList" style="margin-top:18px"></div>
+  <div class="card">
+    <h3>App information</h3>
+    <p class="muted small">FreshTrack is a prototype. Sensor readings are generated by software and are not connected to real hardware.</p>
+  </div>
+</section>
+
+</main>
+
+<nav class="bottom-nav">
+  <div class="nav-inner">
+    <button class="nav-btn active" data-page="home"><b>⌂</b>Home</button>
+    <button class="nav-btn" data-page="food"><b>▣</b>Food</button>
+    <button class="nav-btn" data-page="sensors"><b>⌁</b>Sensors</button>
+    <button class="nav-btn" data-page="settings"><b>⚙</b>Settings</button>
+  </div>
+</nav>
+
+<script>
+// =====================================
+// FOOD CATALOGUE
+// =====================================
+
+const catalogue = {
+  "Meat & Poultry": [
+    "Chicken","Chicken breast","Chicken thighs","Turkey","Duck",
+    "Beef","Beef steak","Minced beef","Pork","Pork chops",
+    "Bacon","Ham","Sausages","Lamb","Lamb chops","Veal",
+    "Meatballs","Roast beef"
+  ],
+  "Fish & Seafood": [
+    "Salmon","Tuna","Cod","Haddock","Trout","Mackerel",
+    "Sardines","Sea bass","Tilapia","Prawns","Shrimp",
+    "Mussels","Oysters","Scallops","Crab","Lobster",
+    "Squid","Octopus","Smoked salmon"
+  ],
+  "Dairy": [
+    "Milk","Whole milk","Skimmed milk","Yoghurt","Greek yoghurt",
+    "Butter","Cheddar","Mozzarella","Parmesan","Gouda","Brie",
+    "Feta","Cream cheese","Cottage cheese","Cream","Sour cream",
+    "Whipped cream","Plant-based yoghurt"
+  ],
+  "Vegetables": [
+    "Broccoli","Carrots","Spinach","Lettuce","Kale","Cauliflower",
+    "Cucumber","Tomatoes","Cherry tomatoes","Bell peppers",
+    "Red peppers","Green beans","Peas","Sweetcorn","Courgette",
+    "Aubergine","Mushrooms","Onions","Red onions","Garlic",
+    "Potatoes","Sweet potatoes","Asparagus","Celery","Cabbage",
+    "Brussels sprouts","Radishes","Beetroot","Pumpkin","Avocado"
+  ],
+  "Fruit": [
+    "Strawberries","Blueberries","Raspberries","Blackberries",
+    "Apples","Pears","Bananas","Oranges","Mandarins","Lemons",
+    "Limes","Grapes","Watermelon","Melon","Pineapple","Mango",
+    "Papaya","Kiwi","Peaches","Nectarines","Plums","Cherries",
+    "Pomegranate","Coconut","Figs","Dates","Apricots"
+  ],
+  "Grains & Pasta": [
+    "White rice","Brown rice","Basmati rice","Jasmine rice",
+    "Quinoa","Couscous","Bulgur","Oats","Porridge","Pasta",
+    "Spaghetti","Penne","Fusilli","Macaroni","Lasagne sheets",
+    "Noodles","Rice noodles","Barley","Lentils","Chickpeas","Beans"
+  ],
+  "Eggs": [
+    "Chicken eggs","Boiled eggs","Scrambled eggs","Egg whites",
+    "Quail eggs","Duck eggs","Egg salad"
+  ],
+  "Soups & Stews": [
+    "Tomato soup","Vegetable soup","Chicken soup","Mushroom soup",
+    "Lentil soup","Pumpkin soup","Minestrone","Beef stew",
+    "Chicken stew","Vegetable stew","Curry","Chilli con carne"
+  ],
+  "Prepared Meals": [
+    "Chicken & Rice","Pasta Bolognese","Lasagne","Chicken curry",
+    "Vegetable curry","Fried rice","Risotto","Shepherd's pie",
+    "Roast dinner","Meal prep bowl","Burrito bowl","Sushi",
+    "Salad bowl","Sandwich filling","Pizza","Quiche","Stir fry","Paella"
+  ],
+  "Bakery": [
+    "Bread","Wholegrain bread","Sourdough","Baguette","Bagels",
+    "Croissants","Muffins","Pancakes","Waffles","Wraps",
+    "Tortillas","Pita bread","Cake","Pastries"
+  ],
+  "Nuts & Snacks": [
+    "Almonds","Walnuts","Cashews","Peanuts","Pistachios",
+    "Hazelnuts","Mixed nuts","Hummus","Guacamole","Olives",
+    "Dried fruit","Energy balls"
+  ],
+  "Other": [
+    "Tofu","Tempeh","Seitan","Plant-based meat","Sauces",
+    "Pesto","Dips","Leftovers","Other food"
+  ]
+};
+
+const symbols = {
+  "Meat & Poultry":"🥩",
+  "Fish & Seafood":"🐟",
+  "Dairy":"🥛",
+  "Vegetables":"🥦",
+  "Fruit":"🍓",
+  "Grains & Pasta":"🌾",
+  "Eggs":"🥚",
+  "Soups & Stews":"🍲",
+  "Prepared Meals":"🍱",
+  "Bakery":"🍞",
+  "Nuts & Snacks":"🥜",
+  "Other":"🥗"
+};
+
+const foodEmojis = {
+  "Chicken":"🍗","Chicken breast":"🍗","Chicken thighs":"🍗",
+  "Turkey":"🦃","Duck":"🦆","Beef":"🥩","Beef steak":"🥩",
+  "Minced beef":"🥩","Pork":"🥓","Pork chops":"🥩","Bacon":"🥓",
+  "Ham":"🍖","Sausages":"🌭","Lamb":"🍖","Lamb chops":"🍖",
+  "Veal":"🥩","Meatballs":"🍖","Roast beef":"🍖",
+  "Salmon":"🐟","Tuna":"🐟","Cod":"🐟","Haddock":"🐟",
+  "Trout":"🐟","Mackerel":"🐟","Sardines":"🐟","Sea bass":"🐟",
+  "Tilapia":"🐟","Prawns":"🦐","Shrimp":"🦐","Mussels":"🦪",
+  "Oysters":"🦪","Scallops":"🦪","Crab":"🦀","Lobster":"🦞",
+  "Squid":"🦑","Octopus":"🐙","Smoked salmon":"🐟",
+  "Milk":"🥛","Whole milk":"🥛","Skimmed milk":"🥛",
+  "Yoghurt":"🥣","Greek yoghurt":"🥣","Butter":"🧈",
+  "Cheddar":"🧀","Mozzarella":"🧀","Parmesan":"🧀",
+  "Gouda":"🧀","Brie":"🧀","Feta":"🧀","Cream cheese":"🧀",
+  "Cottage cheese":"🥣","Cream":"🥛","Sour cream":"🥣",
+  "Whipped cream":"🍨","Plant-based yoghurt":"🥣",
+  "Broccoli":"🥦","Carrots":"🥕","Spinach":"🥬","Lettuce":"🥬",
+  "Kale":"🥬","Cauliflower":"🥦","Cucumber":"🥒",
+  "Tomatoes":"🍅","Cherry tomatoes":"🍅","Bell peppers":"🫑",
+  "Red peppers":"🫑","Green beans":"🫛","Peas":"🫛",
+  "Sweetcorn":"🌽","Courgette":"🥒","Aubergine":"🍆",
+  "Mushrooms":"🍄","Onions":"🧅","Red onions":"🧅",
+  "Garlic":"🧄","Potatoes":"🥔","Sweet potatoes":"🍠",
+  "Asparagus":"🥬","Celery":"🥬","Cabbage":"🥬",
+  "Brussels sprouts":"🥦","Radishes":"🌱","Beetroot":"🫜",
+  "Pumpkin":"🎃","Avocado":"🥑",
+  "Strawberries":"🍓","Blueberries":"🫐","Raspberries":"🍓",
+  "Blackberries":"🫐","Apples":"🍎","Pears":"🍐",
+  "Bananas":"🍌","Oranges":"🍊","Mandarins":"🍊",
+  "Lemons":"🍋","Limes":"🍋","Grapes":"🍇","Watermelon":"🍉",
+  "Melon":"🍈","Pineapple":"🍍","Mango":"🥭","Papaya":"🥭",
+  "Kiwi":"🥝","Peaches":"🍑","Nectarines":"🍑","Plums":"🫐",
+  "Cherries":"🍒","Pomegranate":"🍎","Coconut":"🥥",
+  "Figs":"🫒","Dates":"🌴","Apricots":"🍑",
+  "White rice":"🍚","Brown rice":"🍚","Basmati rice":"🍚",
+  "Jasmine rice":"🍚","Quinoa":"🌾","Couscous":"🍚",
+  "Bulgur":"🌾","Oats":"🥣","Porridge":"🥣","Pasta":"🍝",
+  "Spaghetti":"🍝","Penne":"🍝","Fusilli":"🍝",
+  "Macaroni":"🍝","Lasagne sheets":"🍝","Noodles":"🍜",
+  "Rice noodles":"🍜","Barley":"🌾","Lentils":"🫘",
+  "Chickpeas":"🫘","Beans":"🫘",
+  "Chicken eggs":"🥚","Boiled eggs":"🥚","Scrambled eggs":"🍳",
+  "Egg whites":"🥚","Quail eggs":"🥚","Duck eggs":"🥚",
+  "Egg salad":"🥗",
+  "Tomato soup":"🍅","Vegetable soup":"🥣","Chicken soup":"🍲",
+  "Mushroom soup":"🍄","Lentil soup":"🍲","Pumpkin soup":"🎃",
+  "Minestrone":"🍲","Beef stew":"🍲","Chicken stew":"🍲",
+  "Vegetable stew":"🥘","Curry":"🍛","Chilli con carne":"🍛",
+  "Chicken & Rice":"🍗","Pasta Bolognese":"🍝","Lasagne":"🍝",
+  "Chicken curry":"🍛","Vegetable curry":"🍛","Fried rice":"🍚",
+  "Risotto":"🍚","Shepherd's pie":"🥧","Roast dinner":"🍖",
+  "Meal prep bowl":"🥗","Burrito bowl":"🌯","Sushi":"🍣",
+  "Salad bowl":"🥗","Sandwich filling":"🥪","Pizza":"🍕",
+  "Quiche":"🥧","Stir fry":"🥘","Paella":"🥘",
+  "Bread":"🍞","Wholegrain bread":"🍞","Sourdough":"🍞",
+  "Baguette":"🥖","Bagels":"🥯","Croissants":"🥐",
+  "Muffins":"🧁","Pancakes":"🥞","Waffles":"🧇",
+  "Wraps":"🌯","Tortillas":"🌮","Pita bread":"🫓",
+  "Cake":"🍰","Pastries":"🥐",
+  "Almonds":"🥜","Walnuts":"🥜","Cashews":"🥜",
+  "Peanuts":"🥜","Pistachios":"🥜","Hazelnuts":"🥜",
+  "Mixed nuts":"🥜","Hummus":"🥣","Guacamole":"🥑",
+  "Olives":"🫒","Dried fruit":"🍇","Energy balls":"🍡",
+  "Tofu":"🧊","Tempeh":"🧊","Seitan":"🥩",
+  "Plant-based meat":"🌱","Sauces":"🫙","Pesto":"🌿",
+  "Dips":"🥣","Leftovers":"🍱","Other food":"🍽️"
+};
+
+// =====================================
+// DATA AND STORAGE
+// =====================================
+
+function makeContainer(id) {
+  return {
+    id,
+    food:null,
+    score:100,
+    stored:null,
+    reading:{temp:4,humidity:65,gas:10},
+    readings:[],
+    history:[]
+  };
+}
+
+let data;
+try {
+  data = JSON.parse(localStorage.getItem("freshTrackData"));
+} catch(e) {
+  data = null;
+}
+
+if (!data || !Array.isArray(data.containers) || !data.containers.length) {
+  data = {
+    selected:1,
+    containers:[makeContainer(1),makeContainer(2)]
+  };
+}
+
+data.containers.forEach(c => {
+  c.reading = c.reading || {temp:4,humidity:65,gas:10};
+  c.readings = c.readings || [];
+  c.history = c.history || [];
+  c.score = typeof c.score === "number" ? c.score : 100;
+});
+
+let selectedId = data.selected || data.containers[0].id;
+let nextId = Math.max(...data.containers.map(c => c.id)) + 1;
+let activeCategory = Object.keys(catalogue)[0];
+let pendingFood = null;
+let visibleFoodItems = [];
+
+function current() {
+  return data.containers.find(c => c.id === Number(selectedId)) || data.containers[0];
+}
+
+function persist() {
+  data.selected = selectedId;
+  localStorage.setItem("freshTrackData", JSON.stringify(data));
+}
+
+function status(c) {
+  if (!c.food) return "Empty";
+  if (c.score >= 70) return "Fresh";
+  if (c.score >= 40) return "Use soon";
+  return "Low freshness";
+}
+
+function statusClass(c) {
+  if (!c.food) return "empty";
+  if (c.score >= 70) return "fresh";
+  if (c.score >= 40) return "soon";
+  return "low";
+}
+
+// =====================================
+// NAVIGATION
+// =====================================
+
+function showPage(id) {
+  if (id === "food" && pendingFood === null) {
+    pendingFood = current().food || null;
+  }
+
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.toggle("active", page.id === id);
+  });
+
+  document.querySelectorAll(".nav-btn").forEach(button => {
+    button.classList.toggle("active", button.dataset.page === id);
+  });
+
+  render();
+  window.scrollTo(0,0);
+}
+
+document.querySelectorAll(".nav-btn").forEach(button => {
+  button.addEventListener("click", () => showPage(button.dataset.page));
+});
+
+// =====================================
+// CONTAINER MANAGEMENT
+// =====================================
+
+function switchContainer(id) {
+  selectedId = Number(id);
+  pendingFood = current().food || null;
+  persist();
+  render();
+}
+
+function addContainer() {
+  const c = makeContainer(nextId++);
+  data.containers.push(c);
+  selectedId = c.id;
+  pendingFood = null;
+  persist();
+  render();
+}
+
+function removeContainer(id) {
+  if (data.containers.length <= 1) {
+    alert("At least one container is required.");
+    return;
+  }
+
+  data.containers = data.containers.filter(c => c.id !== id);
+
+  if (selectedId === id) {
+    selectedId = data.containers[0].id;
+  }
+
+  pendingFood = current().food || null;
+  persist();
+  render();
+}
+
+// =====================================
+// FOOD SELECTION — FIXED
+// =====================================
+
+function selectCategory(category) {
+  if (!catalogue[category]) return;
+  activeCategory = category;
+  renderCategories();
+  renderFoodGrid();
+}
+
+function renderCategories() {
+  const element = document.getElementById("categories");
+
+  element.innerHTML = Object.keys(catalogue).map((category,index) => `
+    <button type="button"
+      class="category ${category === activeCategory ? "active" : ""}"
+      data-category-index="${index}">
+      <span class="category-icon">${symbols[category]}</span>
+      <span>${category}</span>
+    </button>
+  `).join("");
+}
+
+function renderFoodGrid() {
+  const search = document.getElementById("foodSearch").value.toLowerCase().trim();
+
+  if (search) {
+    visibleFoodItems = Object.values(catalogue)
+      .flat()
+      .filter(name => name.toLowerCase().includes(search));
+
+    document.getElementById("foodHeading").textContent = "Search results";
+  } else {
+    visibleFoodItems = catalogue[activeCategory];
+    document.getElementById("foodHeading").textContent = activeCategory;
+  }
+
+  document.getElementById("foodCount").textContent =
+    visibleFoodItems.length + " foods";
+
+  document.getElementById("foodGrid").innerHTML =
+    visibleFoodItems.map((name,index) => `
+      <div class="food-card ${pendingFood === name ? "selected" : ""}"
+        data-food-index="${index}"
+        role="button"
+        tabindex="0"
+        aria-pressed="${pendingFood === name}">
+        <span class="food-emoji">${foodEmojis[name] || "🍽️"}</span>
+        <strong>${name}</strong>
+        <small>${pendingFood === name ? "Selected" : "Select food"}</small>
+      </div>
+    `).join("") || "<p>No foods found.</p>";
+}
+
+// Delegated event listener: no food names are inserted into onclick code.
+document.getElementById("foodGrid").addEventListener("click", event => {
+  const card = event.target.closest(".food-card");
+  if (!card) return;
+
+  const name = visibleFoodItems[Number(card.dataset.foodIndex)];
+  if (name) chooseFood(name);
+});
+
+document.getElementById("foodGrid").addEventListener("keydown", event => {
+  if (event.key !== "Enter" && event.key !== " ") return;
+
+  const card = event.target.closest(".food-card");
+  if (!card) return;
+
+  event.preventDefault();
+
+  const name = visibleFoodItems[Number(card.dataset.foodIndex)];
+  if (name) chooseFood(name);
+});
+
+document.getElementById("categories").addEventListener("click", event => {
+  const button = event.target.closest(".category");
+  if (!button) return;
+
+  const category = Object.keys(catalogue)[Number(button.dataset.categoryIndex)];
+  if (category) selectCategory(category);
+});
+
+function chooseFood(name) {
+  pendingFood = name;
+
+  document.getElementById("foodSelected").textContent =
+    name + " selected for Container " + current().id;
+
+  renderFoodGrid();
+}
+
+document.getElementById("foodSearch").addEventListener("input", renderFoodGrid);
+
+document.getElementById("foodContainer").addEventListener("change", event => {
+  switchContainer(event.target.value);
+});
+
+document.getElementById("saveFoodButton").addEventListener("click", saveFood);
+
+// =====================================
+// SAVE FOOD
+// =====================================
+
+function record(c) {
+  const reading = {
+    time:new Date().toLocaleTimeString(),
+    date:new Date().toLocaleDateString(),
+    ...c.reading
+  };
+
+  c.history.unshift(reading);
+  c.history = c.history.slice(0,100);
+  c.readings.push({...c.reading});
+  c.readings = c.readings.slice(-24);
+}
+
+function saveFood() {
+  if (!pendingFood) {
+    alert("Please select a food first.");
+    return;
+  }
+
+  const c = current();
+  c.food = pendingFood;
+  c.score = 100;
+  c.stored = new Date().toISOString();
+
+  let base = {temp:4,humidity:70,gas:10};
+
+  if (/frozen|ice cream/i.test(c.food)) base.temp = -18;
+  else if (/fruit|vegetable|fish|chicken|meat|dairy|milk|cheese/i.test(c.food)) base.temp = 4;
+  else base.temp = 6;
+
+  if (/soup|stew|curry|prepared|rice|pasta/i.test(c.food)) base.temp = 5;
+
+  c.reading = base;
+  c.readings = [];
+  c.history = [];
+  record(c);
+
+  pendingFood = null;
+  persist();
+  render();
+  showPage("home");
+}
+
+// =====================================
+// SENSORS
+// =====================================
+
+function generateReading() {
+  const c = current();
+
+  if (!c.food) {
+    alert("Select food for this container first.");
+    return;
+  }
+
+  c.reading = {
+    temp:Math.max(-18,Math.min(25,c.reading.temp + (Math.random() - .45) * 1.1)),
+    humidity:Math.max(20,Math.min(99,c.reading.humidity + (Math.random() - .5) * 5)),
+    gas:Math.max(2,Math.min(100,c.reading.gas + (Math.random() - .4) * 3))
+  };
+
+  c.score = Math.max(5,c.score - Math.random() * .7);
+  record(c);
+  persist();
+  render();
+}
+
+document.getElementById("generateReadingButton").addEventListener("click",generateReading);
+
+// =====================================
+// CHARTS
+// =====================================
+
+function drawChart(id,values,color,min,max) {
+  const canvas = document.getElementById(id);
+  if (!canvas) return;
+
+  const w = Math.max(280,canvas.getBoundingClientRect().width);
+  const h = 180;
+  const dpr = window.devicePixelRatio || 1;
+
+  canvas.width = w * dpr;
+  canvas.height = h * dpr;
+
+  const ctx = canvas.getContext("2d");
+  ctx.scale(dpr,dpr);
+
+  const left=34,right=12,top=12,bottom=25;
+  const cw=w-left-right,ch=h-top-bottom;
+
+  ctx.strokeStyle="#e9efec";
+  ctx.lineWidth=1;
+
+  for (let i=0;i<5;i++) {
+    const y=top+ch*i/4;
+    ctx.beginPath();
+    ctx.moveTo(left,y);
+    ctx.lineTo(w-right,y);
+    ctx.stroke();
+  }
+
+  const vals=values.length ? values : [min+(max-min)*.4];
+  let lo=Math.min(min,...vals);
+  let hi=Math.max(max,...vals);
+  if (hi-lo<1) hi=lo+1;
+
+  ctx.strokeStyle=color;
+  ctx.lineWidth=2.5;
+  ctx.beginPath();
+
+  vals.forEach((v,i) => {
+    const x=left+(vals.length===1 ? cw/2 : i*cw/(vals.length-1));
+    const y=top+ch-(v-lo)/(hi-lo)*ch;
+    if (i===0) ctx.moveTo(x,y);
+    else ctx.lineTo(x,y);
+  });
+
+  ctx.stroke();
+
+  vals.forEach((v,i) => {
+    const x=left+(vals.length===1 ? cw/2 : i*cw/(vals.length-1));
+    const y=top+ch-(v-lo)/(hi-lo)*ch;
+    ctx.beginPath();
+    ctx.arc(x,y,3,0,Math.PI*2);
+    ctx.fillStyle=color;
+    ctx.fill();
+  });
+
+  ctx.fillStyle="#82918a";
+  ctx.font="10px Arial";
+  ctx.fillText("Oldest",left,h-5);
+  ctx.fillText("Latest",w-right-32,h-5);
+}
+
+function renderCharts(c) {
+  const readings=c.readings.length ? c.readings : [c.reading];
+
+  drawChart("tempChart",readings.map(r=>r.temp),"#20a66b",-2,15);
+  drawChart("humidityChart",readings.map(r=>r.humidity),"#299bd4",20,100);
+  drawChart("gasChart",readings.map(r=>r.gas),"#e7a54a",0,100);
+}
+
+// =====================================
+// RENDER CONTAINERS
+// =====================================
+
+function renderSelect(id) {
+  const element=document.getElementById(id);
+  element.innerHTML=data.containers.map(c => `
+    <option value="${c.id}">
+      Container ${c.id}${c.food ? " — "+c.food : " — Empty"}
+    </option>
+  `).join("");
+  element.value=selectedId;
+}
+
+function renderContainerCards() {
+  const element=document.getElementById("homeContainerList");
+
+  element.innerHTML=data.containers.map(c => `
+    <div class="container-card ${c.id===selectedId ? "selected" : ""}"
+      data-container-id="${c.id}">
+      <div class="row">
+        <b>Container ${c.id}</b>
+        <span class="status ${statusClass(c)}">${status(c)}</span>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <span class="container-food-emoji">${c.food ? foodEmojis[c.food] || "🍽️" : "📦"}</span>
+        <div style="flex:1;min-width:0">
+          <b>${c.food || "No food selected"}</b>
+          <p class="muted small">${c.food ? "Freshness: "+Math.round(c.score)+"%" : "Choose a food"}</p>
+          <button type="button" class="secondary edit-food"
+            data-container-id="${c.id}">Edit food</button>
+        </div>
+      </div>
+    </div>
+  `).join("");
+
+  element.querySelectorAll(".container-card").forEach(card => {
+    card.addEventListener("click",event => {
+      if (event.target.closest(".edit-food")) return;
+      switchContainer(card.dataset.containerId);
+    });
+  });
+
+  element.querySelectorAll(".edit-food").forEach(button => {
+    button.addEventListener("click",event => {
+      event.stopPropagation();
+      switchContainer(button.dataset.containerId);
+      showPage("food");
+    });
+  });
+}
+
+function renderSettings() {
+  const element=document.getElementById("settingsList");
+
+  element.innerHTML=data.containers.map(c => `
+    <div class="card">
+      <div class="row">
+        <div>
+          <b>Container ${c.id}</b>
+          <p class="muted small">${c.food || "Empty"} · ${status(c)}</p>
+        </div>
+        <div style="display:flex;gap:7px;flex-wrap:wrap">
+          <button class="secondary settings-edit" data-id="${c.id}">Edit</button>
+          <button class="outline settings-remove" data-id="${c.id}">Remove</button>
+        </div>
+      </div>
+    </div>
+  `).join("");
+
+  element.querySelectorAll(".settings-edit").forEach(button => {
+    button.addEventListener("click",() => {
+      switchContainer(button.dataset.id);
+      showPage("food");
+    });
+  });
+
+  element.querySelectorAll(".settings-remove").forEach(button => {
+    button.addEventListener("click",() => removeContainer(Number(button.dataset.id)));
+  });
+}
+
+document.getElementById("addContainerButton").addEventListener("click",addContainer);
+
+// =====================================
+// MAIN RENDER
+// =====================================
+
+function render() {
+  const c=current();
+  if (!c) return;
+
+  renderSelect("foodContainer");
+  renderSelect("sensorContainer");
+  renderContainerCards();
+  renderSettings();
+
+  document.getElementById("homeFood").textContent=c.food || "Select your food";
+  document.getElementById("homeStored").textContent=c.stored
+    ? "Container "+c.id+" · Stored "+new Date(c.stored).toLocaleString()
+    : "Container "+c.id+" · No food selected";
+
+  document.getElementById("homeStatus").textContent=status(c);
+  document.getElementById("homeStatus").className="status "+statusClass(c);
+
+  document.getElementById("homeTemp").textContent=c.food ? c.reading.temp.toFixed(1)+"°C" : "--";
+  document.getElementById("homeHumidity").textContent=c.food ? c.reading.humidity.toFixed(0)+"%" : "--";
+  document.getElementById("homeGas").textContent=c.food ? c.reading.gas.toFixed(0) : "--";
+
+  document.getElementById("freshContainer").textContent="Container "+c.id;
+  document.getElementById("freshFood").textContent=c.food || "No food selected";
+  document.getElementById("freshDate").textContent=c.stored
+    ? "Stored "+new Date(c.stored).toLocaleString()
+    : "";
+
+  document.getElementById("freshStatus").textContent=status(c);
+  document.getElementById("freshStatus").className="status "+statusClass(c);
+
+  document.getElementById("freshCircle").style.strokeDashoffset=
+    578*(1-(c.food ? c.score/100 : 0));
+
+  document.getElementById("freshCircle").style.stroke=
+    c.score>=70 ? "#20a66b" : c.score>=40 ? "#e6a43b" : "#d45b5b";
+
+  document.getElementById("freshPercent").textContent=c.food ? Math.round(c.score)+"%" : "--%";
+  document.getElementById("freshDays").textContent=c.food
+    ? c.score>=70 ? "~ 3 days" : c.score>=40 ? "~ 1 day" : "Check food"
+    : "--";
+
+  document.getElementById("freshCondition").textContent=status(c);
+  document.getElementById("freshCondition").className="status "+statusClass(c);
+
+  document.getElementById("freshExplanation").textContent=c.food
+    ? "Temperature: "+c.reading.temp.toFixed(1)+"°C. Humidity: "+
+      c.reading.humidity.toFixed(0)+"%. Gas/VOC: "+
+      c.reading.gas.toFixed(0)+" illustrative units. These readings are simulated."
+    : "Select a food to see its simulated readings.";
+
+  document.getElementById("storedLabel").textContent=c.stored
+    ? new Date(c.stored).toLocaleDateString() : "Not stored";
+
+  document.getElementById("checkLabel").textContent=c.food ? "Estimated" : "--";
+
+  document.getElementById("sensorFood").textContent=c.food || "No food selected";
+  document.getElementById("sensorTemp").textContent=c.food ? c.reading.temp.toFixed(1)+"°C" : "--";
+  document.getElementById("sensorHumidity").textContent=c.food ? c.reading.humidity.toFixed(0)+"%" : "--";
+  document.getElementById("sensorGas").textContent=c.food ? c.reading.gas.toFixed(0)+" units" : "--";
+
+  document.getElementById("chartTempValue").textContent=c.food ? c.reading.temp.toFixed(1)+"°C" : "--";
+  document.getElementById("chartHumidityValue").textContent=c.food ? c.reading.humidity.toFixed(0)+"%" : "--";
+  document.getElementById("chartGasValue").textContent=c.food ? c.reading.gas.toFixed(0) : "--";
+  document.getElementById("lastUpdate").textContent=" Updated "+new Date().toLocaleTimeString();
+
+  document.getElementById("foodSelected").textContent=pendingFood
+    ? pendingFood+" selected for Container "+c.id
+    : "No food selected";
+
+  renderCategories();
+  renderFoodGrid();
+  renderCharts(c);
+}
+
+// =====================================
+// AUTOMATIC SENSOR SIMULATION
+// =====================================
+
+document.getElementById("sensorContainer").addEventListener("change",event => {
+  switchContainer(event.target.value);
+});
+
+render();
+
+window.addEventListener("resize",() => renderCharts(current()));
+
+setInterval(() => {
+  data.containers.forEach(c => {
+    if (!c.food) return;
+
+    c.reading.temp=Math.max(-18,Math.min(25,c.reading.temp+(Math.random()-.48)*.3));
+    c.reading.humidity=Math.max(20,Math.min(99,c.reading.humidity+(Math.random()-.5)*1.5));
+    c.reading.gas=Math.max(2,Math.min(100,c.reading.gas+(Math.random()-.48)*.7));
+  });
+
+  persist();
+
+  const active=document.querySelector(".page.active");
+  if (active && ["home","sensors","freshness"].includes(active.id)) {
+    render();
+  }
+},10000);
+
+</script>
+</body>
+</html>
